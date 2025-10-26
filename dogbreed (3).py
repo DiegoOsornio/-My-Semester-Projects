@@ -94,15 +94,42 @@ large = over 60""")
        # print(filteredlist)
         print("I recommend the " + (random.choice(filteredlist)) )
 
+def recommend_dog_by_age(age):
+    young_dogs = ["LabradorRetriever", "GoldenRetriever", "Beagle"]
+    adult_dogs = ["GermanShepherdDog", "Boxer", "AustralianShepherd"]
+    senior_dogs = ["CavalierKingCharlesSpaniel", "Pug", "Maltese"]
+
+    if age <= 18:
+        recommendation = random.choice(young_dogs)
+        print(f"\nSince you're young and likely active, we recommend a playful and energetic dog like a {recommendation}.")
+    elif 19 <= age <= 60:
+        recommendation = random.choice(adult_dogs)
+        print(f"\nFor your active lifestyle, we recommend a loyal and intelligent companion like a {recommendation}.")
+    else:
+        recommendation = random.choice(senior_dogs)
+        print(f"\nWe recommend a calm and affectionate dog that would make a great companion, like a {recommendation}.")
+
+    try:
+        index = dogbreeds.index(recommendation)
+        print(f"Here is a photo of a {recommendation}:")
+        open_image(urls[index])
+    except ValueError:
+        print(f"Sorry, we couldn't find an image for {recommendation}.")
+
 def menu():
     print("welcome to the dog breed picker stuff")
+    name = input("What is your name? ")
+    age = int(input("What is your age? "))
+    print(f"\nWelcome, {name}!")
     while True:
-         h = int(input("""What would you like to do: would you like to "
-         1:Get the dogs temperments?,
-         2: Get the dogs size and weight?
-         3:Get the dogs purpose?
-         4:Display all dog breeds
-         5:Quit"""))
+         h = int(input("""\nWhat would you like to do:
+         1. Get the dog's temperments
+         2. Get the dog's size and weight
+         3. Get the dog's purpose
+         4. Display all dog breeds
+         5. Get a personalized recommendation by age
+         6. Quit
+Choose an option: """))
          if h == 1:
           temperments()
 
@@ -116,6 +143,10 @@ def menu():
             print(dogbreeds)
 
          elif h == 5:
+            recommend_dog_by_age(age)
+
+         elif h == 6:
+             print("Goodbye!")
              break
 
 
